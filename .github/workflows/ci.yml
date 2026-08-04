@@ -1,0 +1,20 @@
+name: CI PowerShell Checks
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate:
+    name: PowerShell Module Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Run PowerShell Validation & Tests
+        shell: pwsh
+        run: |
+          ./tests/test_module.ps1
